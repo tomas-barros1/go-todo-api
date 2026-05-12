@@ -15,7 +15,7 @@ func (h Handler) CreateUser(c fiber.Ctx) error {
 
 	if err := c.Bind().Body(&user); err != nil {
 		return c.Status(http.StatusUnprocessableEntity).JSON(fiber.Map{
-			"error": "Request inválida!",
+			"error": "Dados inválidos",
 		})
 	}
 
@@ -26,7 +26,7 @@ func (h Handler) CreateUser(c fiber.Ctx) error {
 
 	if err != nil {
 		return c.Status(500).JSON(fiber.Map{
-			"error": "failed to hash password",
+			"error": "Erro ao processar senha",
 		})
 	}
 
@@ -34,7 +34,7 @@ func (h Handler) CreateUser(c fiber.Ctx) error {
 
 	if err := h.DB.Create(&user).Error; err != nil {
 		return c.Status(http.StatusConflict).JSON(fiber.Map{
-			"error": "username already exists",
+			"error": "Usuário já existe",
 		})
 	}
 
