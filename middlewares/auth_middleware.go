@@ -13,7 +13,7 @@ func Protected(c fiber.Ctx) error {
 
 	if auth == "" {
 		return c.Status(401).JSON(fiber.Map{
-			"error": "missing token",
+			"error": "Token não fornecido",
 		})
 	}
 
@@ -25,7 +25,7 @@ func Protected(c fiber.Ctx) error {
 
 	if err != nil || !token.Valid {
 		return c.Status(401).JSON(fiber.Map{
-			"error": "invalid token",
+			"error": "Token inválido",
 		})
 	}
 
