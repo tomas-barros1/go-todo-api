@@ -29,5 +29,9 @@ func Protected(c fiber.Ctx) error {
 		})
 	}
 
+	claims := token.Claims.(jwt.MapClaims)
+	c.Locals("user_id", uint(claims["user_id"].(float64)))
+	c.Locals("username", claims["username"].(string))
+
 	return c.Next()
 }
