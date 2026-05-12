@@ -8,9 +8,10 @@ import (
 )
 
 func (h Handler) GetTodos(c fiber.Ctx) error {
+	userID := c.Locals("user_id").(uint)
 	var todos []models.Todo
 
-	if err := h.DB.Find(&todos).Error; err != nil {
+	if err := h.DB.Where("user_id = ?", userID).Find(&todos).Error; err != nil {
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
 			"error": "Não foi possível trazer os todos...",
 		})
@@ -22,11 +23,12 @@ func (h Handler) GetTodos(c fiber.Ctx) error {
 }
 
 func (h Handler) GetTodoById(c fiber.Ctx) error {
+	userID := c.Locals("user_id").(uint)
 	var todo models.Todo
 
 	id := c.Params("id")
 
-	result := h.DB.First(&todo, id)
+	result := h.DB.Where("user_id = ?", userID).First(&todo, id)
 
 	if result.Error != nil {
 		return c.Status(http.StatusNotFound).JSON(fiber.Map{
@@ -40,6 +42,7 @@ func (h Handler) GetTodoById(c fiber.Ctx) error {
 }
 
 func (h Handler) CreateTodo(c fiber.Ctx) error {
+	userID := c.Locals("user_id").(uint)
 	var todo models.Todo
 
 	if err := c.Bind().Body(&todo); err != nil {
@@ -47,6 +50,8 @@ func (h Handler) CreateTodo(c fiber.Ctx) error {
 			"error": "Todo não pode ser criado...",
 		})
 	}
+
+	todo.UserID = userID
 
 	result := h.DB.Create(&todo)
 
@@ -62,11 +67,12 @@ func (h Handler) CreateTodo(c fiber.Ctx) error {
 }
 
 func (h Handler) UpdateTodo(c fiber.Ctx) error {
+	userID := c.Locals("user_id").(uint)
 	id := c.Params("id")
 
 	var todo models.Todo
 
-	result := h.DB.First(&todo, id)
+	result := h.DB.Where("user_id = ?", userID).First(&todo, id)
 
 	if result.Error != nil {
 		return c.Status(http.StatusNotFound).JSON(fiber.Map{
@@ -82,6 +88,8 @@ func (h Handler) UpdateTodo(c fiber.Ctx) error {
 		})
 	}
 
+	updatedData.UserID = userID
+
 	if err := h.DB.Model(&todo).Updates(updatedData).Error; err != nil {
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
 			"error": "Erro ao atualizar todo...",
@@ -94,11 +102,12 @@ func (h Handler) UpdateTodo(c fiber.Ctx) error {
 }
 
 func (h Handler) DeleteTodo(c fiber.Ctx) error {
+	userID := c.Locals("user_id").(uint)
 	id := c.Params("id")
 
 	var todo models.Todo
 
-	result := h.DB.First(&todo, id)
+	result := h.DB.Where("user_id = ?", userID).First(&todo, id)
 
 	if result.Error != nil {
 		return c.Status(http.StatusNotFound).JSON(fiber.Map{
