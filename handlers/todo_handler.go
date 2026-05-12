@@ -32,7 +32,7 @@ func (h Handler) GetTodoById(c fiber.Ctx) error {
 
 	if result.Error != nil {
 		return c.Status(http.StatusNotFound).JSON(fiber.Map{
-			"error": "Todo not found",
+			"error": "Todo não encontrado",
 		})
 	}
 
@@ -76,7 +76,7 @@ func (h Handler) UpdateTodo(c fiber.Ctx) error {
 
 	if result.Error != nil {
 		return c.Status(http.StatusNotFound).JSON(fiber.Map{
-			"error": "Todo not found",
+			"error": "Todo não encontrado",
 		})
 	}
 
@@ -111,7 +111,7 @@ func (h Handler) DeleteTodo(c fiber.Ctx) error {
 
 	if result.Error != nil {
 		return c.Status(http.StatusNotFound).JSON(fiber.Map{
-			"error": "Todo not found",
+			"error": "Todo não encontrado",
 		})
 	}
 
