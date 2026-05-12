@@ -46,7 +46,7 @@ func (h Handler) CreateUser(c fiber.Ctx) error {
 		})
 	}
 
-	return c.JSON(fiber.Map{
+	return c.Status(http.StatusCreated).JSON(fiber.Map{
 		"token": token,
 	})
 }
